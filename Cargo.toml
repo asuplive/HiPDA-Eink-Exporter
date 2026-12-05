@@ -1,0 +1,27 @@
+﻿[package]
+name = "hipda-eink"
+version = "1.0.0"
+edition = "2021"
+description = "HiPDA / 4D4Y Discuz 论坛抓取与 EPUB 导出工具（Windows 桌面版，参考安卓版 v1.5.5）"
+
+[dependencies]
+ureq = { version = "2", default-features = false, features = ["tls", "native-tls", "cookies", "gzip", "charset"] }
+native-tls = "0.2"
+scraper = "0.19"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+rayon = "1"
+regex = "1"
+url = "2"
+percent-encoding = "2"
+chrono = "0.4"
+anyhow = "1"
+encoding_rs = "0.8"
+
+[profile.release]
+opt-level = 2
+debug = false
+panic = "abort"
+codegen-units = 4
